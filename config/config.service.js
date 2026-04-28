@@ -1,0 +1,22 @@
+import dotenv from "dotenv"
+import {resolve} from "node:path"
+const NODE_ENV=process.env.NODE_ENV
+let envPaths={
+    development:".env.development",
+    production:".env.production"
+}
+dotenv.config({path:resolve(`config/${envPaths[NODE_ENV]}`)})
+
+
+export const PORT=+process.env.PORT
+export const SALT_ROUND=+process.env.SALT_ROUND
+export const DB_URL=process.env.MONGO_RIL_CLOUD
+export const SECRET_KEY=process.env.SECRET_KEY
+export const REFRESH_SECRET_KEY=process.env.REFRESH_SECRET_KEY
+export const PREFIX=process.env.PREFIX
+export const REDIS_URL=process.env.REDIS_URL
+export const EMAIL=process.env.EMAIL
+export const PASSWORD=process.env.PASSWORD
+
+
+export const  CORSs_LIST=process.env.CORSs_LIST?.split(",") || []
